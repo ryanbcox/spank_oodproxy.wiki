@@ -110,9 +110,10 @@ It uses `lsof` to detect open ports and generates entries for each host and port
 
 ### Prerequisites
 
-- Slurm cluster with SPANK plugin support
-- Root access on compute nodes
+- Slurm with SPANK plugin support
 - Build tools including gcc and the Slurm development headers
+- openssl client commands
+- lsof
 
 ### Compiling the SPANK Plugin
 
