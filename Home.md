@@ -19,7 +19,7 @@ The system consists of the following components:
 1. **SPANK Plugin (`spank_oodproxy.c`)**: Integrates with Slurm to handle certificate generation and management during job lifecycle
 2. **Certificate Generation Script (`oodproxy_gencerts.sh`)**: Creates the necessary TLS certificates for mTLS
 3. **Port Registration Daemon (`oodproxy_regd.sh`)**: Discovers and registers open listening ports within the job
-4. **Proxy Server** (not included in the provided code): Uses the generated certificates to establish secure connections to the job
+4. **Proxy Server** (separate project to be documented later): Uses the generated certificates to establish secure connections to the job
 
 ### Workflow
 
