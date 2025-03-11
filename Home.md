@@ -169,6 +169,8 @@ if [[ -n "$OODPROXY_REG_READY_FD" ]]; then
 fi
 ```
 
+That causes the registration daemon to survey the running processes from the user in that job to see what ports are open.  It then writes that out to an `allowed_destinations` file.  That file is later used by the proxy to determine if a destination is allowed when a user wants to connect to it.  This ensures that users can only contact ports that they themselves opened.
+
 ### TLS Certificate Access
 
 The job can access the TLS certificates in the directory specified by the `OODPROXY_DIR` environment variable:
@@ -203,12 +205,16 @@ While not provided in the code, OODProxy is designed to work with TLS terminatio
 
 ### stunnel Server-side Configuration (In the Job)
 
+This is an example of how to use the certs in stunnel.  Configurations vary wildly depending on whether sd_listen_fds is used, etc.
+
 ```
 [server]
 cert = ${OODPROXY_DIR}/server.crt
 key = ${OODPROXY_DIR}/server.key
-CAfile = ${OODPROXY_DIR}/ca.crt
-verify = 3
+CAfile = ${OODPROXY_DIR}/ca+client.crt
+requireCert = yes
+verifyChain = yes
+verifyPeer = yes
 accept = 0.0.0.0:8443
 connect = 127.0.0.1:8888
 ```
@@ -223,7 +229,6 @@ connect = 127.0.0.1:8888
 
 2. **Port Registration Issues**:
    - Verify the job is correctly signaling readiness
-   - Check that the service is binding to a non-localhost address
 
 3. **Directory Cleanup Failures**:
    - NFS-related issues may prevent immediate directory removal
