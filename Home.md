@@ -6,7 +6,9 @@
 
 BYU's OODProxy is a system designed to provide secure port forwarding for jobs running on a Slurm cluster. It enables users to access web services and other network services running within compute nodes, which are typically isolated from direct user access.
 
-The core functionality is provided through a SPANK plugin creates certificates for use in mutual TLS (mTLS) authentication and for establishing a list of ports that the proxy server is allowed to connect to. This allows for secure, authenticated tunneling of TCP connections from the outside world to services running within batch jobs on compute nodes.
+This SPANK plugin:
+1. Creates certificates for use in mutual TLS (mTLS) authentication between the OODProxy server and a program such as stunnel that will be launched inside of the job
+1. Gathers a list of network ports opened inside the job.  This ensures that users can only use the proxy to connect to their own processes.
 
 **This is only one piece of the puzzle. You need other components that will be documented soon.**
 
