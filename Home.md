@@ -1,10 +1,10 @@
 # This document is WIP and is very incomplete
 
-# OODProxy mTLS Technical Documentation
+# BYU's OODProxy Technical Documentation
 
 ## Overview
 
-OODProxy is a system designed to provide secure port forwarding for jobs running on a Slurm cluster. It enables users to access web services and other network services running within compute nodes, which are typically isolated from direct user access.
+BYU's OODProxy is a system designed to provide secure port forwarding for jobs running on a Slurm cluster. It enables users to access web services and other network services running within compute nodes, which are typically isolated from direct user access.
 
 The core functionality is provided through a SPANK plugin creates certificates for use in mutual TLS (mTLS) authentication and for establishing a list of ports that the proxy server is allowed to connect to. This allows for secure, authenticated tunneling of TCP connections from the outside world to services running within batch jobs on compute nodes.
 
@@ -242,3 +242,7 @@ connect = 127.0.0.1:8888
 ## Other Approaches
 
 Rather than tie this implementation to Slurm, it would be very feasible to write a registration daemon that accepts connections over a Unix socket.  SO_PEERCRED could be used by the daemon to check who is on the other side then perform the same registration function.  Why not do it that way now?  Because!  I started off using SPANK and this seemed easy enough.  If someone else prefers a different approach, go for it.  I'm not set on the SPANK plugin approach.
+
+## Other Notes
+
+We don't have a great name for this proxy solution.  "OODProxy" seems good, but we don't want to confuse anyone and make them think this is an official OOD project so, for now, we're referring to it as BYU's OODProxy.
